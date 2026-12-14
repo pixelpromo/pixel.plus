@@ -86,13 +86,6 @@
     return identiconHTML(product.id, company.accentRgb);
   }
 
-  function tagsMarkup(tags) {
-    if (!Array.isArray(tags) || tags.length === 0) return "";
-    return `<ul class="tags">${tags
-      .map((tag) => `<li class="tag">${escapeHTML(tag)}</li>`)
-      .join("")}</ul>`;
-  }
-
   function productNameMarkup(product) {
     const parts = product.name.trim().split(/\s+/);
     if (parts.length < 2) return escapeHTML(product.name);
@@ -140,7 +133,6 @@
             <h2 class="product-name" aria-label="${escapeHTML(product.name)}">${productNameMarkup(product)}</h2>
           </div>
           <p class="product-summary">${escapeHTML(product.summary)}</p>
-          ${tagsMarkup(product.tags)}
           <div class="card-bottom">
             <span class="status"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>
             ${frontLink}
@@ -164,10 +156,7 @@
               ${descriptionMarkup}
               ${quoteMarkup}
             </div>
-            <div class="expanded-footer">
-              ${tagsMarkup(product.tags)}
-              ${overlayLink}
-            </div>
+            ${overlayLink ? `<div class="expanded-footer">${overlayLink}</div>` : ""}
           </div>
         </article>
       </li>
