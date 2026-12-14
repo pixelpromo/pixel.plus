@@ -32,20 +32,15 @@ python3 -m http.server 4173
 ## Публикация на GitHub Pages
 
 Репозиторий: [github.com/pixelpromo/pixelproducts.ru](https://github.com/pixelpromo/pixelproducts.ru).
+Сайт: [pixelpromo.github.io/pixelproducts.ru](https://pixelpromo.github.io/pixelproducts.ru/).
 
 Pages работает через деплой ветки, без GitHub Actions:
 
 1. **Settings → Pages → Build and deployment → Source: Deploy from a branch**.
 2. **Branch: `main`**, folder: **`/ (root)`**.
-3. **Save**. После пуша в `main` сайт обновится автоматически.
+3. **Save**. После пуша в `main` сайт обновляется автоматически.
 
-Дополнительно:
-
-- **Settings → Pages → Custom domain: `pixelproducts.ru`** — файл `CNAME` уже лежит в корне.
-- DNS: `A`/`AAAA` для `@` на IP GitHub Pages, `CNAME` для `www` на `pixelpromo.github.io`.
-- После проверки домена включить **Enforce HTTPS**.
-
-Если публиковать как project page без своего домена — удалить `CNAME`, не указывать custom domain, сайт будет на `https://pixelpromo.github.io/pixelproducts.ru/` (тогда нужно поправить canonical/og:url в `index.html`).
+Кастомный домен сейчас не подключён. Если понадобится `pixelproducts.ru`, нужно вернуть файл `CNAME`, прописать домен в настройках Pages, настроить DNS и поменять canonical/og:url, `robots.txt` и `sitemap.xml` обратно на кастомный домен.
 
 ## Файлы
 
@@ -56,7 +51,6 @@ Pages работает через деплой ветки, без GitHub Actions
 - `assets/fonts/` — локальные файлы Ubuntu из UI-кита.
 - `assets/img/product-worker.svg` — логотип Пиксель Воркер.
 - `assets/img/product-crawler.png` — логотип Пиксель Краулер.
-- `CNAME` — кастомный домен `pixelproducts.ru`.
 - `.nojekyll` — отключает обработку Jekyll.
 - `robots.txt`, `sitemap.xml` — индексация.
 
