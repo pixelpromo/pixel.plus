@@ -176,7 +176,7 @@
 
   function slotCard(index) {
     return `
-      <li class="product-item" aria-hidden="true">
+      <li class="product-item slot-item" aria-hidden="true">
         <div class="product-card product-card--slot">
           <div class="card-top">
             <span class="slot-label">свободный слот</span>
@@ -191,6 +191,16 @@
     `;
   }
 
+  function fitPlaceholders() {
+    const slots = Array.from(grid.querySelectorAll(".slot-item"));
+    slots.forEach((slot) => slot.classList.remove("is-hidden"));
+    let visible = slots.length;
+    while (visible > 0 && document.documentElement.scrollHeight > window.innerHeight) {
+      visible -= 1;
+      slots[visible].classList.add("is-hidden");
+    }
+  }
+
   const realCards = products.map((product, index) => productCard(product, index)).join("");
   const freeSlots = Math.max(0, slotCount - products.length);
   const placeholders = Array.from({ length: freeSlots }, (_, index) =>
@@ -198,6 +208,11 @@
   ).join("");
 
   grid.innerHTML = realCards + placeholders;
+  fitPlaceholders();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitPlaceholders);
+  }
+  window.addEventListener("load", fitPlaceholders, { once: true });
 
   function updateExpansion(card) {
     if (card.classList.contains("product-card--slot")) return;
@@ -319,6 +334,7 @@
           card.style.removeProperty("--expand-width");
           card.style.removeProperty("--expand-height");
         });
+        fitPlaceholders();
         if (activeCard) updateExpansion(activeCard);
       }, 150);
     },

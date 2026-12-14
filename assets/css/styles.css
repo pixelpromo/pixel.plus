@@ -502,6 +502,9 @@ a.product-card,
 }
 
 /* ---------- Empty slots ---------- */
+.slot-item.is-hidden {
+  display: none;
+}
 .product-card--slot {
   border-style: dashed;
   border-color: var(--color-gray--light);
