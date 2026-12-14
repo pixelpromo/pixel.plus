@@ -12,7 +12,7 @@
   const slotCount = Math.max(totalSlots, products.length);
 
   const escapeHTML = (value) =>
-    String(value ?? "").replace(/[&<>"']/g, (character) => {
+    String(value == null ? "" : value).replace(/[&<>"']/g, (character) => {
       const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
       return map[character];
     });
