@@ -28,7 +28,7 @@ window.PIXEL_DATA = {
       company: "plus",
       logo: "assets/img/product-worker.svg",
       logoNote: null,
-      status: "В работе",
+      status: "Доступен",
       summary: "Прослойка между ИИ-агентом и человеком: итерации, комментарии, уточнения и задачи через Git.",
       description: [
         "Пиксель Воркер — управляемый процесс для ИИ-агентов: итерации, комментарии, уточнения, задачи через Git и работа с программистами в одном репозитории.",
@@ -37,7 +37,7 @@ window.PIXEL_DATA = {
       ],
       quote: "Можно варить в обычной одежде и солнечных очках, и десять раз всё обойдётся. На одиннадцатый можно остаться без глаз. С агентами — то же самое.",
       tags: ["ИИ-агенты", "Git", "Процесс"],
-      url: null
+      url: "https://pixelworker.ru/"
     },
     {
       id: "pixel-connect",
@@ -45,7 +45,7 @@ window.PIXEL_DATA = {
       company: "plus",
       logo: null,
       logoNote: "Логотип пока не задан — используется плейсхолдер.",
-      status: "В работе",
+      status: "Доступен",
       summary: "ВКС с ИИ: запись, анализ, саммари, расшифровка, вопросы и задачи по итогам.",
       description: [
         "Пиксель Коннект — ВКС с ИИ: записывает разговор, анализирует его и готовит саммари, расшифровку, вопросы и задачи по итогам.",
@@ -54,7 +54,7 @@ window.PIXEL_DATA = {
       ],
       quote: null,
       tags: ["ВКС", "ИИ", "Саммари"],
-      url: null
+      url: "https://pixelconnect.ru/"
     },
     {
       id: "pixel-outreach",
@@ -88,7 +88,7 @@ window.PIXEL_DATA = {
       ],
       quote: null,
       tags: ["Шлюз", "ИИ-агенты", "Доступы"],
-      url: null
+      url: "https://data.pixelplus.ru/"
     },
     {
       id: "pixel-connector",
@@ -105,7 +105,7 @@ window.PIXEL_DATA = {
       ],
       quote: null,
       tags: ["Мессенджеры", "Коннектор", "Диалоги"],
-      url: null
+      url: "https://коннектор.пиксельтулс.ру/"
     },
     {
       id: "pixel-crawler",
