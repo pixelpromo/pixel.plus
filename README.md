@@ -53,6 +53,7 @@ Pages работает через деплой ветки, без GitHub Actions
 - `assets/img/product-crawler.png` — логотип Пиксель Краулер.
 - `.nojekyll` — отключает обработку Jekyll.
 - `robots.txt`, `sitemap.xml` — индексация.
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` — фавикон: красный квадрат с белой «П».
 
 ## Как добавить продукт
 
