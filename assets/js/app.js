@@ -105,13 +105,15 @@
 
     const url = safeUrl(product.url);
     const external = url ? /^https?:\/\//i.test(url) : false;
-    const tag = url ? "a" : "article";
-    const attributes = url
-      ? ` href="${escapeHTML(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""} aria-label="Открыть «${escapeHTML(product.name)}»"`
+    const linkAttrs = url
+      ? `href="${escapeHTML(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}`
       : "";
     const logoTitle = product.logoNote ? ` title="${escapeHTML(product.logoNote)}"` : "";
-    const openHint = url
-      ? `<span class="open-hint">Открыть <span aria-hidden="true">↗</span></span>`
+    const frontLink = url
+      ? `<a class="open-hint" ${linkAttrs} aria-label="Открыть «${escapeHTML(product.name)}»">Открыть <span aria-hidden="true">↗</span></a>`
+      : "";
+    const overlayLink = url
+      ? `<a class="open-hint" ${linkAttrs} aria-label="Открыть «${escapeHTML(product.name)}»">Открыть продукт <span aria-hidden="true">↗</span></a>`
       : "";
     const description = Array.isArray(product.description) && product.description.length
       ? product.description
@@ -125,7 +127,7 @@
 
     return `
       <li class="product-item">
-        <${tag} class="product-card" style="--accent:${company.accent};--accent-rgb:${company.accentRgb};--accent-ink:${company.accentInk}"${attributes}>
+        <article class="product-card" style="--accent:${company.accent};--accent-rgb:${company.accentRgb};--accent-ink:${company.accentInk}" tabindex="0" aria-expanded="false">
           <div class="card-top">
             <span class="company">
               <i class="company-dot" aria-hidden="true"></i>
@@ -141,7 +143,7 @@
           ${tagsMarkup(product.tags)}
           <div class="card-bottom">
             <span class="status"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>
-            ${openHint}
+            ${frontLink}
           </div>
           <div class="card-expanded" aria-hidden="true">
             <div class="card-top">
@@ -164,10 +166,10 @@
             </div>
             <div class="expanded-footer">
               ${tagsMarkup(product.tags)}
-              ${url ? `<span class="open-hint">Открыть продукт <span aria-hidden="true">↗</span></span>` : ""}
+              ${overlayLink}
             </div>
           </div>
-        </${tag}>
+        </article>
       </li>
     `;
   }
@@ -252,43 +254,55 @@
     card.style.setProperty("--expand-height", `${height}px`);
   }
 
-  let expandTimer = null;
   let activeCard = null;
 
-  function showExpanded(card) {
-    window.clearTimeout(expandTimer);
-    activeCard = card;
-    expandTimer = window.setTimeout(() => {
-      if (activeCard !== card) return;
-      updateExpansion(card);
-      card.classList.add("is-expanded");
-    }, 160);
+  function closeExpanded() {
+    if (!activeCard) return;
+    const overlay = activeCard.querySelector(".card-expanded");
+    activeCard.classList.remove("is-expanded");
+    activeCard.setAttribute("aria-expanded", "false");
+    if (overlay) overlay.setAttribute("aria-hidden", "true");
+    activeCard = null;
   }
 
-  function hideExpanded(card) {
+  function toggleExpanded(card) {
     if (activeCard === card) {
-      window.clearTimeout(expandTimer);
-      expandTimer = null;
-      activeCard = null;
+      closeExpanded();
+      return;
     }
-    card.classList.remove("is-expanded");
+    closeExpanded();
+    updateExpansion(card);
+    activeCard = card;
+    card.classList.add("is-expanded");
+    card.setAttribute("aria-expanded", "true");
+    const overlay = card.querySelector(".card-expanded");
+    if (overlay) overlay.setAttribute("aria-hidden", "false");
   }
 
   function bindExpansion() {
-    grid.querySelectorAll(".product-card:not(.product-card--slot)").forEach((card) => {
-      card.addEventListener("pointerenter", () => showExpanded(card));
-      card.addEventListener("pointerleave", () => {
-        if (!card.matches(":focus-within")) hideExpanded(card);
-      });
-      card.addEventListener("focusin", () => {
-        window.clearTimeout(expandTimer);
-        activeCard = card;
-        updateExpansion(card);
-        card.classList.add("is-expanded");
-      });
-      card.addEventListener("focusout", () => {
-        if (!card.matches(":hover")) hideExpanded(card);
-      });
+    grid.addEventListener("click", (event) => {
+      const card = event.target.closest(".product-card");
+      if (!card || card.classList.contains("product-card--slot")) return;
+      if (event.target.closest("a")) return;
+      toggleExpanded(card);
+    });
+
+    grid.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const card = event.target.closest(".product-card");
+      if (!card || card.classList.contains("product-card--slot") || event.target !== card) return;
+      event.preventDefault();
+      toggleExpanded(card);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!activeCard) return;
+      if (activeCard.contains(event.target)) return;
+      closeExpanded();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeExpanded();
     });
   }
 
@@ -300,13 +314,12 @@
     () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
-        const expanded = grid.querySelector(".product-card.is-expanded");
         grid.querySelectorAll(".product-card").forEach((card) => {
           card.classList.remove("expand-left", "expand-up", "expand-single");
           card.style.removeProperty("--expand-width");
           card.style.removeProperty("--expand-height");
         });
-        if (expanded) updateExpansion(expanded);
+        if (activeCard) updateExpansion(activeCard);
       }, 150);
     },
     { passive: true }

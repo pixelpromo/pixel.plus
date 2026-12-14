@@ -28,7 +28,7 @@ window.PIXEL_DATA = {
       company: "plus",
       logo: "assets/img/product-worker.svg",
       logoNote: null,
-      status: "Доступен",
+      status: "В работе",
       summary: "Прослойка между ИИ-агентом и человеком: итерации, комментарии, уточнения и задачи через Git.",
       description: [
         "Пиксель Воркер — управляемый процесс для ИИ-агентов: итерации, комментарии, уточнения, задачи через Git и работа с программистами в одном репозитории.",
@@ -37,7 +37,7 @@ window.PIXEL_DATA = {
       ],
       quote: "Можно варить в обычной одежде и солнечных очках, и десять раз всё обойдётся. На одиннадцатый можно остаться без глаз. С агентами — то же самое.",
       tags: ["ИИ-агенты", "Git", "Процесс"],
-      url: "https://pixelworker.ru/"
+      url: null
     },
     {
       id: "pixel-connect",
@@ -105,7 +105,7 @@ window.PIXEL_DATA = {
       ],
       quote: null,
       tags: ["Мессенджеры", "Коннектор", "Диалоги"],
-      url: "https://коннектор.пиксельтулс.ру/"
+      url: "https://connector.pixeltools.ru/"
     },
     {
       id: "pixel-crawler",

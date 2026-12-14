@@ -187,7 +187,8 @@ ul {
   overflow: hidden;
   transition: transform var(--transition-time), border-color var(--transition-time), box-shadow var(--transition-time);
 }
-a.product-card {
+a.product-card,
+.product-card:not(.product-card--slot) {
   cursor: pointer;
 }
 .product-card:hover {
