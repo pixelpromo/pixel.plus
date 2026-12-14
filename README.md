@@ -33,17 +33,17 @@ python3 -m http.server 4173
 
 Репозиторий: [github.com/pixelpromo/pixelproducts.ru](https://github.com/pixelpromo/pixelproducts.ru).
 
-Сайт публикуется workflow `.github/workflows/pages.yml` при каждом пуше в `main`. Первый запуск можно сделать вручную: **Actions → Deploy to GitHub Pages → Run workflow**.
+Pages работает через деплой ветки, без GitHub Actions:
 
-Перед первым запуском:
+1. **Settings → Pages → Build and deployment → Source: Deploy from a branch**.
+2. **Branch: `main`**, folder: **`/ (root)`**.
+3. **Save**. После пуша в `main` сайт обновится автоматически.
 
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. **Settings → Pages → Custom domain: `pixelproducts.ru`** — файл `CNAME` уже лежит в корне.
-3. Настроить DNS:
-   - `A` для `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
-   - `AAAA` для `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
-   - `CNAME` для `www`: `pixelpromo.github.io`.
-4. После проверки домена включить **Enforce HTTPS**.
+Дополнительно:
+
+- **Settings → Pages → Custom domain: `pixelproducts.ru`** — файл `CNAME` уже лежит в корне.
+- DNS: `A`/`AAAA` для `@` на IP GitHub Pages, `CNAME` для `www` на `pixelpromo.github.io`.
+- После проверки домена включить **Enforce HTTPS**.
 
 Если публиковать как project page без своего домена — удалить `CNAME`, не указывать custom domain, сайт будет на `https://pixelpromo.github.io/pixelproducts.ru/` (тогда нужно поправить canonical/og:url в `index.html`).
 
@@ -59,7 +59,6 @@ python3 -m http.server 4173
 - `CNAME` — кастомный домен `pixelproducts.ru`.
 - `.nojekyll` — отключает обработку Jekyll.
 - `robots.txt`, `sitemap.xml` — индексация.
-- `.github/workflows/pages.yml` — деплой на GitHub Pages.
 
 ## Как добавить продукт
 
