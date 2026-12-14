@@ -92,6 +92,11 @@
     return `<span class="product-name-line">${escapeHTML(parts[0])}</span><span class="product-name-line">${escapeHTML(parts.slice(1).join(" "))}</span>`;
   }
 
+  function statusMarkup(product, className = "status") {
+    const tone = product.status === "Работает" ? "working" : "development";
+    return `<span class="${className} status--${tone}"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>`;
+  }
+
   function productCard(product, index) {
     const company = companies[product.company];
     if (!company) return "";
@@ -134,7 +139,7 @@
           </div>
           <p class="product-summary">${escapeHTML(product.summary)}</p>
           <div class="card-bottom">
-            <span class="status"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>
+            ${statusMarkup(product)}
             ${frontLink}
           </div>
           <div class="card-expanded" aria-hidden="true">
@@ -149,7 +154,7 @@
               <div class="card-logo expanded-logo"${logoTitle}>${logoMarkup(product)}</div>
               <div class="expanded-heading">
                 <div class="expanded-name">${productNameMarkup(product)}</div>
-                <span class="expanded-status"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>
+                ${statusMarkup(product, "expanded-status")}
               </div>
             </div>
             <div class="expanded-body">

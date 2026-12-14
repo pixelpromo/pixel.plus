@@ -32,6 +32,8 @@
   --color-primary: #cc0000;
   --color-primary--light: #e00000;
   --color-primary--dark: #800000;
+  --color-status-working: #1F9D55;
+  --color-status-development: #D99A00;
   --color-white: #ffffff;
   --color-gray--lighter: #f7f7f8;
   --color-gray--lighten: #eeeeef;
@@ -303,7 +305,6 @@ a.product-card,
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 .status-dot {
@@ -311,6 +312,12 @@ a.product-card,
   height: 5px;
   border-radius: 50%;
   background-color: var(--accent);
+}
+.status--working .status-dot {
+  background-color: var(--color-status-working);
+}
+.status--development .status-dot {
+  background-color: var(--color-status-development);
 }
 .open-hint {
   color: var(--accent);
@@ -435,7 +442,6 @@ a.product-card,
   color: var(--color-gray--dark);
   font-size: var(--font-size--tiny);
   line-height: var(--line-height--sm);
-  text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 .expanded-body {

@@ -66,7 +66,7 @@ Pages работает через деплой ветки, без GitHub Actions
   company: "plus",                  // "plus" или "tools"
   logo: "assets/img/example.svg",   // или null
   logoNote: null,                   // подсказка, если логотипа нет
-  status: "В работе",
+  status: "В разработке",
   summary: "Короткое описание для карточки.",
   description: [
     "Первый абзац подробного описания.",
