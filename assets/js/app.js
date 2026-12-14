@@ -92,6 +92,14 @@
     return `<span class="product-name-line">${escapeHTML(parts[0])}</span><span class="product-name-line">${escapeHTML(parts.slice(1).join(" "))}</span>`;
   }
 
+  function linkLabel(url) {
+    try {
+      return new URL(url, window.location.href).hostname.replace(/^www\./i, "");
+    } catch (error) {
+      return String(url).replace(/^https?:\/\//i, "").replace(/\/$/, "");
+    }
+  }
+
   function statusMarkup(product, className = "status") {
     const tone = product.status === "Работает" ? "working" : "development";
     return `<span class="${className} status--${tone}"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>`;
@@ -107,11 +115,12 @@
       ? `href="${escapeHTML(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}`
       : "";
     const logoTitle = product.logoNote ? ` title="${escapeHTML(product.logoNote)}"` : "";
+    const siteLabel = url ? linkLabel(url) : "";
     const frontLink = url
-      ? `<a class="open-hint" ${linkAttrs} aria-label="Открыть «${escapeHTML(product.name)}»">Открыть <span aria-hidden="true">↗</span></a>`
+      ? `<a class="open-hint" ${linkAttrs} aria-label="Сайт «${escapeHTML(product.name)}»">${escapeHTML(siteLabel)} <span aria-hidden="true">↗</span></a>`
       : "";
     const overlayLink = url
-      ? `<a class="open-hint" ${linkAttrs} aria-label="Открыть «${escapeHTML(product.name)}»">Открыть продукт <span aria-hidden="true">↗</span></a>`
+      ? `<a class="open-hint" ${linkAttrs} aria-label="Сайт «${escapeHTML(product.name)}»">${escapeHTML(siteLabel)} <span aria-hidden="true">↗</span></a>`
       : "";
     const description = Array.isArray(product.description) && product.description.length
       ? product.description

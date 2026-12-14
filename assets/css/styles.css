@@ -292,6 +292,7 @@ a.product-card,
 }
 .card-bottom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -322,6 +323,11 @@ a.product-card,
 .open-hint {
   color: var(--accent);
   font-weight: 500;
+}
+.card-bottom .open-hint {
+  min-width: 0;
+  margin-left: auto;
+  overflow-wrap: anywhere;
 }
 
 .identicon {
