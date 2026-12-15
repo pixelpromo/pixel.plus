@@ -314,6 +314,9 @@ a.product-card,
 .status--development .status-dot {
   background-color: var(--color-status-development);
 }
+.status--not-started .status-dot {
+  background-color: var(--color-gray);
+}
 .open-hint {
   color: var(--accent);
   font-weight: 500;

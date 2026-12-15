@@ -99,7 +99,12 @@
   }
 
   function statusMarkup(product, className = "status") {
-    const tone = product.status === "Работает" ? "working" : "development";
+    const tone =
+      product.status === "Работает"
+        ? "working"
+        : product.status === "В разработке"
+          ? "development"
+          : "not-started";
     return `<span class="${className} status--${tone}"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>`;
   }
 
