@@ -31,8 +31,8 @@ python3 -m http.server 4173
 
 ## Публикация на GitHub Pages
 
-Репозиторий: [github.com/pixelpromo/pixelproducts.ru](https://github.com/pixelpromo/pixelproducts.ru).
-Сайт: [pixelpromo.github.io/pixelproducts.ru](https://pixelpromo.github.io/pixelproducts.ru/).
+Репозиторий: [github.com/pixelpromo/pixel.plus](https://github.com/pixelpromo/pixel.plus).
+Сайт: [pixel.plus](https://pixel.plus/).
 
 Pages работает через деплой ветки, без GitHub Actions:
 
@@ -40,7 +40,7 @@ Pages работает через деплой ветки, без GitHub Actions
 2. **Branch: `main`**, folder: **`/ (root)`**.
 3. **Save**. После пуша в `main` сайт обновляется автоматически.
 
-Кастомный домен сейчас не подключён. Если понадобится `pixelproducts.ru`, нужно вернуть файл `CNAME`, прописать домен в настройках Pages, настроить DNS и поменять canonical/og:url, `robots.txt` и `sitemap.xml` обратно на кастомный домен.
+Кастомный домен: `pixel.plus`. В корне лежит `CNAME`, домен указан в настройках Pages. Для работы сайта DNS `pixel.plus` должен указывать на A-записи GitHub Pages (`185.199.108.153`–`185.199.111.153`); после смены DNS включи Enforce HTTPS.
 
 ## Файлы
 
