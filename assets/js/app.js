@@ -17,8 +17,6 @@
       return map[character];
     });
 
-  const pad = (value) => String(value).padStart(2, "0");
-
   function plural(number, one, few, many) {
     const lastTwo = number % 100;
     const lastOne = number % 10;
@@ -105,7 +103,7 @@
     return `<span class="${className} status--${tone}"><i class="status-dot" aria-hidden="true"></i>${escapeHTML(product.status)}</span>`;
   }
 
-  function productCard(product, index) {
+  function productCard(product) {
     const company = companies[product.company];
     if (!company) return "";
 
@@ -115,9 +113,13 @@
       ? `href="${escapeHTML(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}`
       : "";
     const logoTitle = product.logoNote ? ` title="${escapeHTML(product.logoNote)}"` : "";
-    const siteLabel = url ? linkLabel(url) : "";
+    const siteLabel = url
+      ? product.urlLabel
+        ? String(product.urlLabel)
+        : linkLabel(url)
+      : "";
     const frontLink = url
-      ? `<a class="open-hint" ${linkAttrs} aria-label="Сайт «${escapeHTML(product.name)}»">${escapeHTML(siteLabel)} <span aria-hidden="true">↗</span></a>`
+      ? `<a class="open-hint" ${linkAttrs} aria-label="Сайт «${escapeHTML(product.name)}»">${escapeHTML(siteLabel)}</a>`
       : "";
     const overlayLink = url
       ? `<a class="open-hint" ${linkAttrs} aria-label="Сайт «${escapeHTML(product.name)}»">${escapeHTML(siteLabel)} <span aria-hidden="true">↗</span></a>`
@@ -140,7 +142,6 @@
               <i class="company-dot" aria-hidden="true"></i>
               от ${escapeHTML(company.name)}
             </span>
-            <span class="card-index">${pad(index + 1)}</span>
           </div>
           <div class="card-main">
             <div class="card-logo"${logoTitle}>${logoMarkup(product)}</div>
@@ -157,7 +158,6 @@
                 <i class="company-dot" aria-hidden="true"></i>
                 от ${escapeHTML(company.name)}
               </span>
-              <span class="card-index">${pad(index + 1)}</span>
             </div>
             <div class="expanded-head">
               <div class="card-logo expanded-logo"${logoTitle}>${logoMarkup(product)}</div>
@@ -177,13 +177,12 @@
     `;
   }
 
-  function slotCard(index) {
+  function slotCard() {
     return `
       <li class="product-item slot-item" aria-hidden="true">
         <div class="product-card product-card--slot">
           <div class="card-top">
             <span class="slot-label">свободный слот</span>
-            <span class="card-index">${pad(index + 1)}</span>
           </div>
           <div class="slot-body">
             <span class="slot-mark" aria-hidden="true">+</span>
@@ -204,11 +203,9 @@
     }
   }
 
-  const realCards = products.map((product, index) => productCard(product, index)).join("");
+  const realCards = products.map((product) => productCard(product)).join("");
   const freeSlots = Math.max(0, slotCount - products.length);
-  const placeholders = Array.from({ length: freeSlots }, (_, index) =>
-    slotCard(products.length + index)
-  ).join("");
+  const placeholders = Array.from({ length: freeSlots }, () => slotCard()).join("");
 
   grid.innerHTML = realCards + placeholders;
   fitPlaceholders();
