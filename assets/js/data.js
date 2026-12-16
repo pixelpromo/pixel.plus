@@ -17,12 +17,6 @@ window.PIXEL_DATA = {
       "accent": "#0C112E",
       "accentRgb": "12, 17, 46",
       "accentInk": "#FFFFFF"
-    },
-    "games": {
-      "name": "Игровой департамент Пиксель Плюс",
-      "accent": "#CC0000",
-      "accentRgb": "204, 0, 0",
-      "accentInk": "#FFFFFF"
     }
   },
   "products": [
@@ -202,7 +196,7 @@ window.PIXEL_DATA = {
     {
       "id": "pixel-game",
       "name": "Пиксель Геймс",
-      "company": "games",
+      "company": "plus",
       "logo": null,
       "logoNote": "Логотип пока не задан — используется плейсхолдер.",
       "status": "В разработке",
